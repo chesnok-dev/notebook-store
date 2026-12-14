@@ -1,0 +1,732 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOTEBOOK STORE — Магазин ноутбуков</title>
+<style>
+:root {
+  --blue:#1769e0;
+  --dark:#14233b;
+  --light:#f4f7fb;
+  --muted:#718096;
+  --white:#fff;
+  --border:#e4eaf2;
+  --green:#159b68;
+  --red:#e34c61;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:var(--light);
+  color:var(--dark);
+}
+button,input,select,textarea {font:inherit}
+button {cursor:pointer}
+a {color:inherit;text-decoration:none}
+header {
+  background:var(--dark);
+  color:white;
+  position:sticky;
+  top:0;
+  z-index:20;
+  box-shadow:0 3px 15px #101e3520;
+}
+.topbar {
+  max-width:1250px;
+  margin:auto;
+  padding:15px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.logo {font-size:23px;font-weight:800;letter-spacing:1px}
+.logo span {color:#58a0ff}
+nav {display:flex;gap:19px;flex-wrap:wrap}
+nav a {font-size:14px;color:#dce7f7}
+nav a:hover {color:#70aaff}
+.header-actions {display:flex;gap:9px}
+.btn {
+  border:0;
+  border-radius:9px;
+  padding:11px 16px;
+  background:var(--blue);
+  color:white;
+  font-weight:700;
+  transition:.2s;
+}
+.btn:hover {background:#0d53bd;transform:translateY(-1px)}
+.btn.secondary {background:#eaf1fc;color:var(--blue)}
+.btn.dark {background:var(--dark)}
+.btn.danger {background:var(--red)}
+.btn.small {padding:8px 11px;font-size:13px}
+.container {max-width:1250px;margin:auto;padding:25px 20px}
+.hero {
+  background:linear-gradient(115deg,#10294c,#1769e0);
+  border-radius:18px;
+  padding:55px 45px;
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+  overflow:hidden;
+}
+.hero h1 {font-size:42px;margin:0 0 15px}
+.hero p {color:#d8e8ff;line-height:1.6;max-width:540px}
+.hero img {width:35%;max-width:370px;object-fit:contain}
+.section-title {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin:35px 0 18px;
+}
+.section-title h2 {margin:0;font-size:25px}
+.muted {color:var(--muted)}
+.categories {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+}
+.category {
+  padding:22px;
+  border-radius:13px;
+  background:white;
+  border:1px solid var(--border);
+  cursor:pointer;
+  transition:.2s;
+}
+.category:hover {border-color:var(--blue);transform:translateY(-3px)}
+.category strong {display:block;margin-bottom:7px}
+.toolbar {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+}
+.toolbar input,.toolbar select,
+.field {
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:white;
+  min-width:150px;
+  color:var(--dark);
+}
+.toolbar input {flex:1;min-width:220px}
+.product-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.product {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+  transition:.2s;
+}
+.product:hover {transform:translateY(-4px);box-shadow:0 10px 30px #172b4910}
+.product-image {
+  height:205px;
+  background:#f7f9fc;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+  cursor:pointer;
+}
+.product-image img {width:100%;height:100%;object-fit:contain}
+.tag {
+  position:absolute;
+  top:12px;
+  left:12px;
+  background:#e7f1ff;
+  color:var(--blue);
+  border-radius:20px;
+  padding:6px 10px;
+  font-size:11px;
+  font-weight:bold;
+}
+.product-body {padding:17px}
+.product-body h3 {margin:0 0 9px;font-size:17px}
+.product-body p {font-size:13px;color:var(--muted);line-height:1.5;min-height:38px}
+.price {font-size:21px;font-weight:800;margin:13px 0}
+.old-price {font-size:13px;color:#999;text-decoration:line-through;margin-left:7px}
+.product-actions {display:flex;gap:8px;flex-wrap:wrap}
+.product-actions button {flex:1}
+.icon-btn {
+  border:1px solid var(--border);
+  background:white;
+  border-radius:9px;
+  padding:9px 11px;
+  color:var(--dark);
+}
+.icon-btn.active {color:var(--red);border-color:#f5b5c0}
+.stars {color:#efa900;font-size:14px}
+.panel {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:22px;
+  margin-top:25px;
+}
+.hidden {display:none!important}
+.modal-backdrop {
+  position:fixed;
+  inset:0;
+  background:#101827a8;
+  z-index:50;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+}
+.modal {
+  width:100%;
+  max-width:720px;
+  max-height:90vh;
+  overflow:auto;
+  background:white;
+  border-radius:16px;
+  padding:25px;
+  position:relative;
+}
+.close {
+  position:absolute;
+  right:17px;
+  top:13px;
+  border:0;
+  background:#edf2f8;
+  border-radius:50%;
+  width:35px;height:35px;
+  font-size:20px;
+}
+.modal h2 {padding-right:35px}
+.specs {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin:18px 0;
+}
+.spec {
+  background:#f4f7fb;
+  padding:12px;
+  border-radius:8px;
+  font-size:14px;
+}
+.spec b {display:block;margin-bottom:5px}
+.cart-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:13px 0;
+  border-bottom:1px solid var(--border);
+}
+.cart-row input {width:55px;padding:7px;border:1px solid var(--border);border-radius:6px}
+.total {font-size:22px;font-weight:800;text-align:right;margin:20px 0}
+.form-grid {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field {width:100%;margin-bottom:12px}
+textarea.field {min-height:100px;resize:vertical}
+footer {
+  background:var(--dark);
+  color:white;
+  margin-top:55px;
+  padding:35px 20px;
+}
+.footer-inner {
+  max-width:1250px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  gap:25px;
+  flex-wrap:wrap;
+}
+footer p {color:#c1cee0;font-size:14px}
+.notice {
+  background:#fff8e6;
+  color:#805b0b;
+  border-radius:9px;
+  padding:12px;
+  font-size:13px;
+  line-height:1.5;
+}
+.empty {padding:35px;text-align:center;color:var(--muted)}
+.review {border-bottom:1px solid var(--border);padding:13px 0}
+.review:last-child {border:0}
+.compare-table {width:100%;border-collapse:collapse;min-width:500px}
+.compare-table td,.compare-table th {
+  border:1px solid var(--border);
+  padding:12px;text-align:left;font-size:13px
+}
+.compare-wrap {overflow:auto}
+.toast {
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:var(--dark);
+  color:white;
+  padding:14px 19px;
+  border-radius:10px;
+  z-index:100;
+  box-shadow:0 5px 25px #0003;
+}
+@media(max-width:850px) {
+  .product-grid {grid-template-columns:repeat(2,1fr)}
+  .categories {grid-template-columns:repeat(2,1fr)}
+  .hero h1 {font-size:32px}
+}
+@media(max-width:600px) {
+  .topbar {flex-wrap:wrap}
+  nav {order:3;width:100%;gap:13px}
+  .header-actions {margin-left:auto}
+  .product-grid {grid-template-columns:1fr}
+  .hero {padding:30px 22px}
+  .hero img {display:none}
+  .hero h1 {font-size:29px}
+  .categories {grid-template-columns:1fr 1fr}
+  .form-grid,.specs {grid-template-columns:1fr}
+  .section-title h2 {font-size:21px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <a class="logo" href="#" onclick="showPage('home')">NOTEBOOK<span>STORE</span></a>
+    <nav>
+      <a href="#" onclick="showPage('home')">Главная</a>
+      <a href="#categories">Категории</a>
+      <a href="#catalog">Каталог</a>
+      <a href="#" onclick="showPage('support')">Поддержка</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn small" onclick="showPage('cart')">Корзина <span id="cartCount">0</span></button>
+      <button class="btn small secondary" onclick="showPage('account')">Аккаунт</button>
+    </div>
+  </div>
+</header>
+
+<main id="homePage" class="container">
+  <section class="hero">
+    <div>
+      <h1>Технологии для твоих идей</h1>
+      <p>Подбери ноутбук для работы, учёбы, творчества или игр. Сравни характеристики и найди подходящую модель.</p>
+      <button class="btn" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Перейти в каталог</button>
+    </div>
+    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=700" alt="Ноутбук">
+  </section>
+
+  <div class="section-title" id="categories">
+    <h2>Категории ноутбуков</h2>
+  </div>
+  <div class="categories">
+    <div class="category" onclick="chooseCategory('gaming')">
+      <strong>Игровые ноутбуки</strong><span class="muted">Мощность для игр</span>
+    </div>
+    <div class="category" onclick="chooseCategory('budget')">
+      <strong>Бюджетные ноутбуки</strong><span class="muted">Для повседневных задач</span>
+    </div>
+    <div class="category" onclick="chooseCategory('office')">
+      <strong>Для работы</strong><span class="muted">Учёба и бизнес</span>
+    </div>
+    <div class="category" onclick="chooseCategory('transformer')">
+      <strong>Трансформеры</strong><span class="muted">Ноутбук и планшет</span>
+    </div>
+  </div>
+
+  <div class="section-title" id="catalog">
+    <h2>Каталог ноутбуков</h2>
+    <span class="muted" id="resultCount"></span>
+  </div>
+
+  <div class="toolbar">
+    <input id="search" placeholder="Поиск по названию..." oninput="renderProducts()">
+    <select id="brandFilter" onchange="renderProducts()">
+      <option value="">Все бренды</option>
+      <option>ASUS</option><option>MSI</option><option>Lenovo</option>
+      <option>Acer</option><option>HP</option><option>Dell</option>
+    </select>
+    <select id="priceFilter" onchange="renderProducts()">
+      <option value="">Любая цена</option>
+      <option value="50000">До 50 000</option>
+      <option value="80000">До 80 000</option>
+      <option value="120000">До 120 000</option>
+    </select>
+    <select id="sortFilter" onchange="renderProducts()">
+      <option value="">Сначала рекомендуемые</option>
+      <option value="low">Сначала дешевле</option>
+      <option value="high">Сначала дороже</option>
+      <option value="name">По названию</option>
+    </select>
+    <button class="btn secondary" onclick="resetFilters()">Сбросить</button>
+  </div>
+
+  <div class="product-grid" id="productGrid"></div>
+
+  <div class="panel">
+    <div class="section-title">
+      <h2>Сравнение моделей</h2>
+      <button class="btn small secondary" onclick="clearCompare()">Очистить</button>
+    </div>
+    <p class="muted">Добавляй ноутбуки в сравнение с помощью кнопки «Сравнить».</p>
+    <div id="compareArea" class="empty">Пока нет моделей для сравнения.</div>
+  </div>
+
+  <div class="section-title">
+    <h2>Почему выбирают нас</h2>
+  </div>
+  <div class="categories">
+    <div class="category"><strong>Большой выбор</strong><span class="muted">Модели для разных задач</span></div>
+    <div class="category"><strong>Подробные описания</strong><span class="muted">Характеристики каждой модели</span></div>
+    <div class="category"><strong>Поддержка</strong><span class="muted">Помощь с выбором</span></div>
+    <div class="category"><strong>Удобный каталог</strong><span class="muted">Поиск и сравнение</span></div>
+  </div>
+</main>
+
+<section id="cartPage" class="container hidden">
+  <div class="section-title"><h2>Корзина покупок</h2></div>
+  <div class="panel" id="cartArea"></div>
+</section>
+
+<section id="accountPage" class="container hidden">
+  <div class="section-title"><h2>Личный кабинет</h2></div>
+  <div class="panel" id="accountArea"></div>
+</section>
+
+<section id="supportPage" class="container hidden">
+  <div class="section-title"><h2>Центр поддержки</h2></div>
+  <div class="panel">
+    <h3>Напишите нам</h3>
+    <p class="muted">Задайте вопрос о ноутбуках, характеристиках или работе магазина.</p>
+    <form onsubmit="sendSupport(event)">
+      <input class="field" required placeholder="Ваше имя">
+      <input class="field" type="email" required placeholder="Электронная почта">
+      <textarea class="field" required placeholder="Ваш вопрос"></textarea>
+      <button class="btn">Отправить сообщение</button>
+    </form>
+    <div class="notice">Демонстрационная форма: сообщение не отправляется на сервер. Для настоящей поддержки потребуется подключить почту или серверную часть.</div>
+  </div>
+</section>
+
+<section id="checkoutPage" class="container hidden">
+  <div class="section-title"><h2>Оформление заказа</h2></div>
+  <div class="panel">
+    <form onsubmit="placeOrder(event)">
+      <div class="form-grid">
+        <input class="field" required placeholder="Имя и фамилия">
+        <input class="field" required type="tel" placeholder="Телефон">
+      </div>
+      <input class="field" required type="email" placeholder="Электронная почта">
+      <input class="field" required placeholder="Адрес доставки">
+      <select class="field" id="payment">
+        <option>Оплата при получении (демо)</option>
+        <option>Банковская карта (демо)</option>
+      </select>
+      <div id="checkoutTotal" class="total"></div>
+      <div class="notice">Это демонстрационный заказ. Реальная оплата и доставка не подключены.</div>
+      <br>
+      <button class="btn">Подтвердить заказ</button>
+    </form>
+  </div>
+</section>
+
+<footer id="contacts">
+  <div class="footer-inner">
+    <div><div class="logo">NOTEBOOK<span>STORE</span></div><p>Магазин ноутбуков и компьютерной техники.</p></div>
+    <div><strong>Навигация</strong><p><a href="#catalog">Каталог</a></p><p><a href="#" onclick="showPage('support')">Поддержка</a></p></div>
+    <div><strong>Контакты</strong><p>Электронная почта: info@example.com</p><p>Телефон: +7 (000) 000-00-00</p></div>
+  </div>
+</footer>
+
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+
+<script>
+const laptops = [
+ {id:1,name:"ASUS ROG Strix G16",brand:"ASUS",category:"gaming",price:145000,oldPrice:159000,tag:"Хит продаж",rating:4.9,
+ image:"https://bbpcdn.pstatic.gr/bpimg57/8vUs9/1Uwydp_SX896Y896/1751365671/asus-rog-strix-g16.jpg",
+ desc:"Игровой ноутбук для современных игр, стриминга и ресурсоёмких задач.",
+ specs:{Процессор:"Intel Core i7",Видеокарта:"NVIDIA RTX 4060",ОЗУ:"16 ГБ DDR5",Память:"1 ТБ SSD",Экран:"16 дюймов",Разрешение:"1920×1200",Частота:"165 Гц",Система:"Windows 11"}},
+ {id:2,name:"MSI Katana 15",brand:"MSI",category:"gaming",price:119000,oldPrice:129000,tag:"Игровой",rating:4.7,
+ image:"https://res.cloudinary.com/grover/image/upload/e_trim/b_white,c_pad,dpr_2.0,h_500,w_520/f_auto,q_auto/v1708448303/nzfmnainmrnico49sb70.png",
+ desc:"Производительная игровая модель с дискретной видеокартой.",
+ specs:{Процессор:"Intel Core i7",Видеокарта:"NVIDIA RTX 4060",ОЗУ:"16 ГБ DDR5",Память:"1 ТБ SSD",Экран:"15.6 дюйма",Разрешение:"1920×1080",Частота:"144 Гц",Система:"Windows 11"}},
+ {id:3,name:"Lenovo Legion 5",brand:"Lenovo",category:"gaming",price:135000,tag:"Для игр",rating:4.8,
+ image:"https://static-media.laptopoutlet.co.uk/catalog/product/0/b/0bf55ee16ca3d58217f5bb13bfe5cfcb.jpg?height=650",
+ desc:"Универсальная игровая серия с производительной графикой.",
+ specs:{Процессор:"AMD Ryzen 7",Видеокарта:"NVIDIA RTX 4060",ОЗУ:"16 ГБ DDR5",Память:"1 ТБ SSD",Экран:"15.6 дюйма",Разрешение:"2560×1600",Частота:"165 Гц",Система:"Windows 11"}},
+ {id:4,name:"Lenovo IdeaPad 1",brand:"Lenovo",category:"budget",price:39000,tag:"Доступный",rating:4.5,
+ image:"https://cdn.mafrservices.com/pim-content/UAE/media/product/2223341/1738616404/2223341_main.jpg",
+ desc:"Практичный ноутбук для учёбы, интернета и повседневных задач.",
+ specs:{Процессор:"AMD Ryzen 3",Видеокарта:"Встроенная графика",ОЗУ:"8 ГБ",Память:"256 ГБ SSD",Экран:"15.6 дюйма",Разрешение:"1920×1080",Частота:"60 Гц",Система:"Windows 11"}},
+ {id:5,name:"Acer Aspire 3",brand:"Acer",category:"budget",price:42000,rating:4.4,
+ image:"https://content.etilize.com/3000/1077256256.jpg",
+ desc:"Доступная модель для документов, видеосвязи и веб-сёрфинга.",
+ specs:{Процессор:"Intel Core i3",Видеокарта:"Intel UHD",ОЗУ:"8 ГБ",Память:"512 ГБ SSD",Экран:"15.6 дюйма",Разрешение:"1920×1080",Частота:"60 Гц",Система:"Windows 11"}},
+ {id:6,name:"HP 15",brand:"HP",category:"budget",price:47000,rating:4.5,
+ image:"https://cdn.idealo.com/folder/Product/206563/7/206563705/s1_produktbild_max/hp-15-fd0511ng.jpg",
+ desc:"Универсальный ноутбук для дома, учёбы и работы с документами.",
+ specs:{Процессор:"Intel Core i5",Видеокарта:"Intel UHD",ОЗУ:"8 ГБ",Память:"512 ГБ SSD",Экран:"15.6 дюйма",Разрешение:"1920×1080",Частота:"60 Гц",Система:"Windows 11"}},
+ {id:7,name:"Dell Latitude 5440",brand:"Dell",category:"office",price:79000,rating:4.7,
+ image:"https://www.websupplies.gr/images/thumbs/0148875.jpeg",
+ desc:"Деловая модель для работы с документами и многозадачности.",
+ specs:{Процессор:"Intel Core i5",Видеокарта:"Intel Iris Xe",ОЗУ:"16 ГБ",Память:"512 ГБ SSD",Экран:"14 дюймов",Разрешение:"1920×1080",Частота:"60 Гц",Система:"Windows 11 Pro"}},
+ {id:8,name:"HP ProBook 450",brand:"HP",category:"office",price:75000,rating:4.6,
+ image:"https://http2.mlstatic.com/D_NQ_NP_623753-MLU77600584300_072024-O.webp",
+ desc:"Ноутбук для офисной работы, видеоконференций и учёбы.",
+ specs:{Процессор:"Intel Core i5",Видеокарта:"Intel Iris Xe",ОЗУ:"16 ГБ",Память:"512 ГБ SSD",Экран:"15.6 дюйма",Разрешение:"1920×1080",Частота:"60 Гц",Система:"Windows 11 Pro"}},
+ {id:9,name:"ASUS ExpertBook B5",brand:"ASUS",category:"office",price:89000,rating:4.8,
+ image:"https://cdn.allmarket.ge/2512/01/11/32/05/d4a9ef8b504d48a5b33baf83b67d98f1/noutbuqi-asus-b5405cva-ly0466-expertbook-b5-14-i7-13620h-32gb-1tb-ssd-integrated-gentle-grey-2.jpg",
+ desc:"Лёгкая деловая модель с акцентом на мобильность.",
+ specs:{Процессор:"Intel Core i7",Видеокарта:"Intel UHD",ОЗУ:"16 ГБ",Память:"512 ГБ SSD",Экран:"14 дюймов",Разрешение:"1920×1200",Частота:"60 Гц",Система:"Windows 11 Pro"}},
+ {id:10,name:"Lenovo Yoga 7",brand:"Lenovo",category:"transformer",price:98000,rating:4.8,
+ image:"https://cdn.media.amplience.net/i/xcite/541870-01",
+ desc:"Трансформер с сенсорным экраном и поворотной конструкцией.",
+ specs:{Процессор:"AMD Ryzen 7",Видеокарта:"Встроенная Radeon",ОЗУ:"16 ГБ",Память:"512 ГБ SSD",Экран:"14 дюймов",Разрешение:"1920×1200",Особенность:"Сенсорный экран 360°",Система:"Windows 11"}},
+ {id:11,name:"HP Envy x360",brand:"HP",category:"transformer",price:105000,rating:4.7,
+ image:"https://www.wisetekmarket.com/cdn/shop/files/0_1931c33d-af61-4bf4-b475-f8a3e5b4fd29.jpg?v=1780496043&width=1500",
+ desc:"Универсальный трансформер для творчества, заметок и работы.",
+ specs:{Процессор:"AMD Ryzen 7",Видеокарта:"Встроенная Radeon",ОЗУ:"16 ГБ",Память:"512 ГБ SSD",Экран:"14 дюймов",Разрешение:"1920×1200",Особенность:"Сенсорный экран 360°",Система:"Windows 11"}},
+ {id:12,name:"ASUS Zenbook Flip",brand:"ASUS",category:"transformer",price:110000,rating:4.8,
+ image:"https://media.ldlc.com/r1600/ld/products/00/05/55/77/LD0005557700_2.jpg",
+ desc:"Компактный ноутбук-трансформер с сенсорным экраном.",
+ specs:{Процессор:"Intel Core i7",Видеокарта:"Intel Iris Xe",ОЗУ:"16 ГБ",Память:"512 ГБ SSD",Экран:"14 дюймов",Разрешение:"1920×1200",Особенность:"Сенсорный экран 360°",Система:"Windows 11"}}
+];
+
+// Хранилище демонстрационных данных
+let cart = JSON.parse(localStorage.getItem("shopCart") || "[]");
+let favorites = JSON.parse(localStorage.getItem("shopFavorites") || "[]");
+let compare = [];
+let reviews = JSON.parse(localStorage.getItem("shopReviews") || "{}");
+let user = JSON.parse(localStorage.getItem("shopUser") || "null");
+let orders = JSON.parse(localStorage.getItem("shopOrders") || "[]");
+let activeCategory = "";
+
+const money = n => new Intl.NumberFormat("ru-RU").format(n) + " ₽";
+const save = () => {
+ localStorage.setItem("shopCart",JSON.stringify(cart));
+ localStorage.setItem("shopFavorites",JSON.stringify(favorites));
+ localStorage.setItem("shopReviews",JSON.stringify(reviews));
+ localStorage.setItem("shopUser",JSON.stringify(user));
+ localStorage.setItem("shopOrders",JSON.stringify(orders));
+};
+function toast(message) {
+ const root=document.getElementById("toastRoot");
+ root.innerHTML='<div class="toast">'+message+'</div>';
+ setTimeout(()=>root.innerHTML="",2500);
+}
+function getProduct(id){return laptops.find(p=>p.id===Number(id))}
+function updateCartCount(){
+ document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
+}
+function chooseCategory(category){
+ activeCategory=category;
+ showPage("home");
+ document.getElementById("catalog").scrollIntoView({behavior:"smooth"});
+ renderProducts();
+}
+function resetFilters(){
+ activeCategory="";
+ ["search","brandFilter","priceFilter","sortFilter"].forEach(id=>document.getElementById(id).value="");
+ renderProducts();
+}
+function renderProducts(){
+ const query=document.getElementById("search").value.toLowerCase();
+ const brand=document.getElementById("brandFilter").value;
+ const maxPrice=Number(document.getElementById("priceFilter").value)||Infinity;
+ const sort=document.getElementById("sortFilter").value;
+ let list=laptops.filter(p=>
+  (!activeCategory||p.category===activeCategory)&&
+  p.name.toLowerCase().includes(query)&&
+  (!brand||p.brand===brand)&&p.price<=maxPrice
+ );
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);
+ if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ if(sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name,"ru"));
+ document.getElementById("resultCount").textContent="Найдено: "+list.length;
+ document.getElementById("productGrid").innerHTML=list.length?list.map(p=>`
+  <article class="product">
+   <div class="product-image" onclick="openProduct(${p.id})">
+    ${p.tag?`<span class="tag">${p.tag}</span>`:""}
+    <img src="${p.image}" alt="${p.name}" onerror="this.src='https://placehold.co/600x400?text=Laptop'">
+   </div>
+   <div class="product-body">
+    <h3>${p.name}</h3>
+    <div class="stars">★★★★★ <span class="muted">${p.rating}</span></div>
+    <p>${p.desc}</p>
+    <div class="price">${money(p.price)} ${p.oldPrice?`<span class="old-price">${money(p.oldPrice)}</span>`:""}</div>
+    <div class="product-actions">
+     <button class="btn small" onclick="addToCart(${p.id})">В корзину</button>
+     <button class="icon-btn ${favorites.includes(p.id)?"active":""}" onclick="toggleFavorite(${p.id})">♥</button>
+     <button class="icon-btn" onclick="toggleCompare(${p.id})">⇄</button>
+    </div>
+    <button class="btn secondary small" style="width:100%;margin-top:9px" onclick="openProduct(${p.id})">Подробнее</button>
+   </div>
+  </article>`).join(""):'<div class="empty">По вашему запросу ничего не найдено.</div>';
+}
+function addToCart(id){
+ const item=cart.find(x=>x.id===id);
+ if(item)item.qty++;
+ else cart.push({id,qty:1});
+ save();updateCartCount();toast("Добавлено в корзину");
+}
+function toggleFavorite(id){
+ favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+ save();renderProducts();toast("Избранное обновлено");
+}
+function toggleCompare(id){
+ if(compare.includes(id))compare=compare.filter(x=>x!==id);
+ else if(compare.length>=3){toast("Можно сравнить не более 3 моделей");return}
+ else compare.push(id);
+ renderCompare();toast("Список сравнения обновлён");
+}
+function clearCompare(){compare=[];renderCompare()}
+function renderCompare(){
+ const area=document.getElementById("compareArea");
+ if(!compare.length){area.innerHTML="Пока нет моделей для сравнения.";return}
+ let items=compare.map(getProduct);
+ let keys=["price","Процессор","Видеокарта","ОЗУ","Память","Экран","Разрешение","Частота","Система"];
+ area.innerHTML='<div class="compare-wrap"><table class="compare-table"><tr><th>Характеристика</th>'+items.map(p=>'<th>'+p.name+'</th>').join("")+'</tr>'+keys.map(k=>'<tr><td><b>'+k+'</b></td>'+items.map(p=>'<td>'+(k==="price"?money(p.price):(p.specs[k]||"—"))+'</td>').join("")+'</tr>').join("")+'</table></div>';
+}
+function openProduct(id){
+ const p=getProduct(id);
+ const rev=reviews[id]||[];
+ document.getElementById("modalRoot").innerHTML=`
+ <div class="modal-backdrop" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+   <button class="close" onclick="closeModal()">×</button>
+   <h2>${p.name}</h2>
+   <img src="${p.image}" alt="${p.name}" style="width:100%;height:190px;object-fit:contain;background:#f7f9fc;border-radius:10px">
+   <p>${p.desc}</p>
+   <div class="price">${money(p.price)}</div>
+   <h3>Характеристики</h3>
+   <div class="specs">${Object.entries(p.specs).map(([k,v])=>`<div class="spec"><b>${k}</b>${v}</div>`).join("")}</div>
+   <div class="notice">Характеристики и цены приведены как демонстрационные примеры. Перед покупкой нужно сверить точный артикул и конфигурацию у продавца.</div>
+   <br><button class="btn" onclick="addToCart(${p.id});closeModal()">Добавить в корзину</button>
+   <button class="btn secondary" onclick="toggleCompare(${p.id})">Сравнить</button>
+   <h3>Отзывы покупателей</h3>
+   <div>${rev.length?rev.map(r=>`<div class="review"><b>${r.name}</b> <span class="stars">${"★".repeat(r.rating)}</span><p>${r.text}</p></div>`).join(""):"<p class='muted'>Пока нет отзывов.</p>"}</div>
+   <h3>Оставить отзыв</h3>
+   <form onsubmit="addReview(event,${p.id})">
+    <input class="field" name="name" required placeholder="Ваше имя">
+    <select class="field" name="rating"><option value="5">5 — Отлично</option><option value="4">4 — Хорошо</option><option value="3">3 — Нормально</option><option value="2">2 — Плохо</option><option value="1">1 — Очень плохо</option></select>
+    <textarea class="field" name="text" required placeholder="Ваш отзыв"></textarea>
+    <button class="btn">Опубликовать отзыв</button>
+   </form>
+  </div>
+ </div>`;
+}
+function closeModal(){document.getElementById("modalRoot").innerHTML=""}
+function addReview(event,id){
+ event.preventDefault();
+ const f=new FormData(event.target);
+ reviews[id]=reviews[id]||[];
+ reviews[id].push({name:f.get("name"),rating:Number(f.get("rating")),text:f.get("text")});
+ save();openProduct(id);toast("Отзыв добавлен");
+}
+function renderCart(){
+ const area=document.getElementById("cartArea");
+ if(!cart.length){area.innerHTML='<div class="empty">Ваша корзина пока пуста.<br><br><button class="btn" onclick="showPage(\'home\')">Перейти в каталог</button></div>';return}
+ let subtotal=cart.reduce((s,x)=>s+getProduct(x.id).price*x.qty,0);
+ area.innerHTML=cart.map(x=>{
+  let p=getProduct(x.id);
+  return `<div class="cart-row">
+   <div><b>${p.name}</b><br><span class="muted">${money(p.price)}</span></div>
+   <input type="number" min="1" max="20" value="${x.qty}" onchange="changeQty(${x.id},this.value)">
+   <b>${money(p.price*x.qty)}</b>
+   <button class="btn danger small" onclick="removeCart(${x.id})">Удалить</button>
+  </div>`;
+ }).join("")+`
+ <div class="panel">
+  <label>Промокод</label>
+  <div class="toolbar"><input id="promo" placeholder="Введите NOTEBOOK10"><button class="btn" onclick="applyPromo()">Применить</button></div>
+  <p id="promoMessage" class="muted"></p>
+  <div class="total">Итого: <span id="cartTotal">${money(subtotal)}</span></div>
+  <button class="btn" onclick="showPage('checkout')">Оформить заказ</button>
+ </div>`;
+}
+let discount=0;
+function applyPromo(){
+ const code=(document.getElementById("promo").value||"").trim().toUpperCase();
+ const message=document.getElementById("promoMessage");
+ if(code==="NOTEBOOK10"){discount=0.1;message.textContent="Промокод применён: скидка 10%";}
+ else {discount=0;message.textContent="Промокод не найден."}
+ const subtotal=cart.reduce((s,x)=>s+getProduct(x.id).price*x.qty,0);
+ document.getElementById("cartTotal").textContent=money(subtotal*(1-discount));
+}
+function changeQty(id,qty){
+ let item=cart.find(x=>x.id===id);
+ if(item)item.qty=Math.max(1,Math.min(20,Number(qty)||1));
+ save();renderCart();updateCartCount();
+}
+function removeCart(id){
+ cart=cart.filter(x=>x.id!==id);save();renderCart();updateCartCount();
+}
+function renderAccount(){
+ const area=document.getElementById("accountArea");
+ if(user){
+  area.innerHTML=`<h3>Здравствуйте, ${user.name}!</h3><p>${user.email}</p>
+   <h3>Избранное (${favorites.length})</h3>
+   ${favorites.map(id=>{let p=getProduct(id);return `<p>${p.name} — ${money(p.price)} <button class="btn small" onclick="openProduct(${id})">Открыть</button></p>`}).join("")||"<p>Избранных товаров пока нет.</p>"}
+   <h3>История заказов</h3>
+   ${orders.map(o=>`<p>Заказ от ${o.date}: ${money(o.total)}</p>`).join("")||"<p>Заказов пока нет.</p>"}
+   <button class="btn danger" onclick="logout()">Выйти</button>`;
+ } else {
+  area.innerHTML=`<h3>Вход или регистрация</h3>
+   <form onsubmit="login(event)">
+    <input class="field" name="name" required placeholder="Ваше имя">
+    <input class="field" name="email" required type="email" placeholder="Электронная почта">
+    <button class="btn">Войти / Зарегистрироваться</button>
+   </form>
+   <div class="notice">Демонстрационный профиль хранится только в браузере. Это не защищённая система авторизации.</div>`;
+ }
+}
+function login(event){
+ event.preventDefault();
+ let f=new FormData(event.target);
+ user={name:f.get("name"),email:f.get("email")};
+ save();renderAccount();toast("Профиль создан");
+}
+function logout(){user=null;save();renderAccount()}
+function showPage(page){
+ ["homePage","cartPage","accountPage","supportPage","checkoutPage"].forEach(id=>document.getElementById(id).classList.add("hidden"));
+ const map={home:"homePage",cart:"cartPage",account:"accountPage",support:"supportPage",checkout:"checkoutPage"};
+ document.getElementById(map[page]).classList.remove("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
+ if(page==="cart")renderCart();
+ if(page==="account")renderAccount();
+ if(page==="checkout"){
+  let total=cart.reduce((s,x)=>s+getProduct(x.id).price*x.qty,0)*(1-discount);
+  document.getElementById("checkoutTotal").textContent="К оплате: "+money(total);
+ }
+}
+function placeOrder(event){
+ event.preventDefault();
+ if(!cart.length){toast("Корзина пуста");showPage("cart");return}
+ let total=cart.reduce((s,x)=>s+getProduct(x.id).price*x.qty,0)*(1-discount);
+ orders.push({date:new Date().toLocaleDateString("ru-RU"),total});
+ save();cart=[];discount=0;save();updateCartCount();
+ document.getElementById("checkoutPage").innerHTML='<div class="panel"><h2>Заказ оформлен!</h2><p>Спасибо за заказ. Это демонстрационный сценарий — заказ не отправлен продавцу.</p><button class="btn" onclick="showPage(\'home\')">Вернуться в магазин</button></div>';
+ toast("Демонстрационный заказ создан");
+}
+function sendSupport(event){
+ event.preventDefault();
+ event.target.reset();
+ toast("Форма проверена. Для отправки подключите сервер.");
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+renderProducts();
+renderCompare();
+updateCartCount();
+</script>
+</body>
+</html>
